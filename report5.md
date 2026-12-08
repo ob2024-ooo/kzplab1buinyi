@@ -46,8 +46,8 @@
 
 **Використання в основному сценарії.** Сховище не є окремою демонстрацією, воно стоїть у центрі запуску програми (`Main`):
 
-1. `StudentParser` розбирає вхідний файл на об'єкти `Learner`.
-2. Усі коректні студенти додаються у `Repository<Learner>`, а звіт, рейтинги й запити Stream API будуються зі знімка `repository.all()`.
+1. `StudentParser` розбирає вхідний файл і одразу додає кожного коректного студента у `Repository<Learner>`; результат розбору (`ParseResult`) містить саме сховище та список помилок, окремого списку студентів у програмі немає.
+2. Звіт, рейтинги й запити Stream API будуються зі знімка `repository.all()`.
 3. `RegistryExport.saveAndVerify` перетворює студентів на `LearnerRecord`, кладе їх у `Repository<LearnerRecord>`, записує файл через `CsvExporter`, читає його через `LearnerCsvImporter` і порівнює списки через `equals`.
 4. Параметр `--import` читає CSV у нове `Repository<LearnerRecord>` і відбирає відмінників через `find(record -> record.getAverage() >= 90.0)`.
 

@@ -39,7 +39,7 @@ public final class Lab04Check {
                 "Шевченко Ігор;КІ-303;3;-5;false",
                 "Бондар Петро;КІ-302;2;75");
         StudentParser.ParseResult parsed = StudentParser.parse(lines);
-        List<Learner> data = parsed.students();
+        List<Learner> data = parsed.repository().all();
         List<Learner> empty = List.of();
         check("розібрано 8 коректних і 2 хибні рядки",
                 data.size() == 8 && parsed.errors().size() == 2);

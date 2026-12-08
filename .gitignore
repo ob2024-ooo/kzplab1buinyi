@@ -1,14 +1,5 @@
-.venv/
-.venv-wheel/
-dist/
-build/
-*.egg-info/
-__pycache__/
-.pytest_cache/
-.ruff_cache/
-reports/*
-!reports/.gitkeep
-data/big.csv
-.DS_Store
+out/
+*.class
 .vscode/
 .idea/
+.DS_Store

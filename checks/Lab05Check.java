@@ -175,10 +175,7 @@ public final class Lab05Check {
         List<String> lines = Files.readAllLines(
                 Path.of("data", "input-lab05.csv"), StandardCharsets.UTF_8);
         StudentParser.ParseResult parsed = StudentParser.parse(lines);
-        Repository<Learner> students = new Repository<>();
-        for (Learner learner : parsed.students()) {
-            students.add(learner);
-        }
+        Repository<Learner> students = parsed.repository();
         check("основний сценарій: у сховищі 6 студентів, 1 помилка розбору",
                 students.size() == 6 && parsed.errors().size() == 1);
         check("find у сховищі студентів (стипендіати)",

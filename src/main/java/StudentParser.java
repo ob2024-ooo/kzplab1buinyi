@@ -1,5 +1,6 @@
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 /** Перетворює рядки вхідного файла на об'єкти {@link Learner}. */
 public final class StudentParser {
@@ -7,13 +8,13 @@ public final class StudentParser {
     /**
      * Результат розбору.
      *
-     * @param students коректні студенти
+     * @param repository сховище, у яке відразу потрапили коректні студенти
      * @param errors повідомлення про пропущені рядки (з номером і причиною)
      */
-    public record ParseResult(List<Learner> students, List<String> errors) {
-        /** Робить незмінні копії списків, щоб record був справді незмінним. */
+    public record ParseResult(Repository<Learner> repository, List<String> errors) {
+        /** Робить незмінну копію списку помилок. */
         public ParseResult {
-            students = List.copyOf(students);
+            Objects.requireNonNull(repository, "сховище не може бути null");
             errors = List.copyOf(errors);
         }
     }
@@ -23,25 +24,26 @@ public final class StudentParser {
     }
 
     /**
-     * Розбирає рядки. Хибний рядок не зупиняє програму й не потрапляє до
-     * списку: його номер і причина додаються до списку помилок.
+     * Розбирає рядки й кладе коректних студентів у {@link Repository}. Хибний
+     * рядок не зупиняє програму й не потрапляє до сховища: його номер і
+     * причина додаються до списку помилок.
      *
      * @param lines рядки файла
-     * @return коректні студенти та помилки
+     * @return сховище коректних студентів та помилки
      */
     public static ParseResult parse(List<String> lines) {
-        List<Learner> students = new ArrayList<>();
+        Repository<Learner> repository = new Repository<>();
         List<String> errors = new ArrayList<>();
         for (int lineNumber = 1; lineNumber <= lines.size(); lineNumber++) {
             String line = lines.get(lineNumber - 1);
             try {
-                // Об'єкт додається до списку лише після успішної перевірки.
-                students.add(LearnerFactory.fromCsv(line));
+                // Об'єкт додається до сховища лише після успішної перевірки.
+                repository.add(LearnerFactory.fromCsv(line));
             } catch (IllegalArgumentException exception) {
                 // Номер рядка відомий лише циклу читання, а не фабриці.
                 errors.add("Рядок %d: %s".formatted(lineNumber, exception.getMessage()));
             }
         }
-        return new ParseResult(students, errors);
+        return new ParseResult(repository, errors);
     }
 }

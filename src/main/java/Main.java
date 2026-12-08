@@ -71,11 +71,8 @@ public final class Main {
             List<String> lines = Files.readAllLines(input, StandardCharsets.UTF_8);
             // Рядки перетворюються на об'єкти до обчислень: далі працюємо лише зі спільним типом Learner.
             StudentParser.ParseResult result = StudentParser.parse(lines);
-            // Усі коректні студенти зберігаються у сховищі; далі програма бере дані тільки з нього.
-            Repository<Learner> repository = new Repository<>();
-            for (Learner learner : result.students()) {
-                repository.add(learner);
-            }
+            // Парсер одразу кладе коректних студентів у сховище; далі програма бере дані тільки з нього.
+            Repository<Learner> repository = result.repository();
             List<Learner> students = repository.all();
             GradeScholarship summary = StudentMetrics.summarize(students);
             String report = ReportFormatter.format(summary, result.errors());
